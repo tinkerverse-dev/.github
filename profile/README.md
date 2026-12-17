@@ -1,59 +1,100 @@
 # TinkerVerse (`tinkerverse-dev`)
 
-A polyglot collection of **40** from-scratch systems, networking, compilers, graphics, AI, and hardware repositories written across **9 languages** (`Python`, `JavaScript ESM`, `Go`, `Rust`, `C11`, `C++20`, `x86/ARM Assembly`, `Verilog HDL`, and `Java 21 LTS`). Every project is engineered with zero unvetted third-party dependencies and verified via automated CI pipelines.
+A polyglot collection of **40** from-scratch systems, networking, storage, compiler, graphics, AI, and hardware repositories built across **9 languages**. Each repository is standalone, avoids unvetted third-party dependencies, and ships with automated tests and GitHub Actions CI.
 
-## Language & Domain Map
+## Language Breakdown
 
-### Python 3.11 (9 Repositories)
-- [py-git](https://github.com/tinkerverse-dev/py-git): Content-addressable object store and Git protocol implementation
-- [py-search-engine](https://github.com/tinkerverse-dev/py-search-engine): Inverted index with BM25 ranking, phrase queries, and fuzzy matching
-- [py-template-engine](https://github.com/tinkerverse-dev/py-template-engine): AST-compiled HTML template engine with auto-escaping
-- [py-ar-engine](https://github.com/tinkerverse-dev/py-ar-engine): Planar marker detection, homography estimation, and 3D pose projection
-- [py-autograd](https://github.com/tinkerverse-dev/py-autograd): Scalar reverse-mode automatic differentiation engine and MLP training
-- [py-mini-llm](https://github.com/tinkerverse-dev/py-mini-llm): Decoder-only Transformer language model with NumPy backpropagation
-- [py-visual-recognition](https://github.com/tinkerverse-dev/py-visual-recognition): HOG and PCA/SVM visual feature recognition pipeline
-- [py-vr-simulator](https://github.com/tinkerverse-dev/py-vr-simulator): Madgwick sensor fusion, SLERP head tracking, and barrel distortion renderer
-- [py-nand-cpu](https://github.com/tinkerverse-dev/py-nand-cpu): From NAND gates to an 8-bit microcoded CPU and assembler
+| Language / Stack | Count | Focus Areas |
+| --- | :---: | --- |
+| Python 3.11 | 9 | Git internals, search, templates, autograd, Transformer LLM, CV/AR/VR, logic CPU |
+| Go 1.24 | 6 | Containers, Redis, B+Tree DB, Raft consensus, BitTorrent, blockchain |
+| Rust | 6 | CLI search, HTTP/1.1 server, browser engine, regex NFA/DFA, Lisp, tiny compiler |
+| C++20 | 6 | Path tracer, voxel engine, 2D rigid-body physics, CHIP-8 VM, raycaster, roguelike |
+| JavaScript ESM (Node.js) | 5 | Fiber UI, Redux state container, Promises/A+, module bundler, webhook bot framework |
+| C11 POSIX | 4 | `mmap` allocator, POSIX shell, terminal editor, L2-L4 TCP/IP stack |
+| Assembly + Freestanding C11 | 2 | 32-bit x86 protected-mode kernel, ARMv7 bare-metal cooperative OS |
+| Verilog HDL (Verilog-2001) | 1 | Synthesizable single-cycle RISC-V `RV32I` processor core |
+| Java 21 LTS | 1 | Durable Kafka-style segmented commit log and NIO TCP broker |
+| **Total** | **40** | |
 
-### JavaScript ESM / Node.js (5 Repositories)
-- [js-didact](https://github.com/tinkerverse-dev/js-didact): Concurrent fiber UI library with hooks and DOM reconciliation
-- [js-redux](https://github.com/tinkerverse-dev/js-redux): Predictable state container with middleware and `combineReducers`
-- [js-promises](https://github.com/tinkerverse-dev/js-promises): Spec-compliant Promises/A+ asynchronous state machine
-- [js-minipack](https://github.com/tinkerverse-dev/js-minipack): Dependency graph module bundler with CommonJS runtime emitter
-- [js-bot-framework](https://github.com/tinkerverse-dev/js-bot-framework): HMAC webhook router, command parser, and rate-limiter on `node:http`
+---
 
-### Go 1.24 (6 Repositories)
-- [go-docker](https://github.com/tinkerverse-dev/go-docker): Linux namespace, cgroups v2, and rootfs container isolation runtime
-- [go-redis](https://github.com/tinkerverse-dev/go-redis): Concurrent RESP v2 server with AOF persistence and `MULTI`/`EXEC`
-- [go-btree-db](https://github.com/tinkerverse-dev/go-btree-db): 4 KiB paged B+Tree database with CRC32 WAL crash recovery
-- [go-raft](https://github.com/tinkerverse-dev/go-raft): Raft consensus engine with snapshotting and fast conflict backtracking
-- [go-bittorrent](https://github.com/tinkerverse-dev/go-bittorrent): Bencode parser, peer wire protocol, and concurrent downloader
-- [go-blockchain](https://github.com/tinkerverse-dev/go-blockchain): PoW blockchain with ECDSA P-256 signatures and Merkle proofs
+## Repository Index by Domain
 
-### Rust (6 Repositories)
-- [rs-cli-search](https://github.com/tinkerverse-dev/rs-cli-search): Recursive text search CLI with Thompson NFA regex and `--json`
-- [rs-web-server](https://github.com/tinkerverse-dev/rs-web-server): Multi-threaded HTTP/1.1 server supporting `Range 206` and chunked transfer
-- [rs-browser-engine](https://github.com/tinkerverse-dev/rs-browser-engine): HTML/CSS parser, layout engine, and software rasterizer
-- [rs-regex-engine](https://github.com/tinkerverse-dev/rs-regex-engine): Thompson NFA + subset-construction DFA anti-ReDoS regex engine
-- [rs-lisp](https://github.com/tinkerverse-dev/rs-lisp): Lisp interpreter with lexical closures, TCO, macros, and atoms
-- [rs-tiny-compiler](https://github.com/tinkerverse-dev/rs-tiny-compiler): Four-stage Lisp-to-C compiler with line/column diagnostics
+### 1. Operating Systems, Hardware & Emulation (6)
 
-### C11 POSIX Systems (4 Repositories)
-- [c-memory-allocator](https://github.com/tinkerverse-dev/c-memory-allocator): `mmap()`-backed allocator with coalescing and canary checks
-- [c-shell](https://github.com/tinkerverse-dev/c-shell): POSIX shell with pipelines, redirections, conditionals, and builtins
-- [c-kilo-editor](https://github.com/tinkerverse-dev/c-kilo-editor): Terminal text editor with `termios`, syntax highlighting, and atomic save
-- [c-tcp-ip-stack](https://github.com/tinkerverse-dev/c-tcp-ip-stack): Ethernet, ARP, IPv4, ICMP, UDP, DNS, 11-state TCP FSM, and Linux TUN/TAP
+| Repository | Language | Summary |
+| --- | --- | --- |
+| [x86-os-kernel](https://github.com/tinkerverse-dev/x86-os-kernel) | x86 NASM + C11 | 512-byte MBR, BIOS E820 memory map, 32-bit protected mode, IDT exceptions, 8259 PIC, 100 Hz PIT, PS/2 IRQ1 keyboard, VGA, COM1 serial |
+| [arm-baremetal-os](https://github.com/tinkerverse-dev/arm-baremetal-os) | ARMv7 ASM + C11 | Native `versatilepb` kernel with cooperative multitasking context switching, PL190 VIC, SP804 timer IRQ, and PL011 UART diagnostic shell |
+| [verilog-riscv-cpu](https://github.com/tinkerverse-dev/verilog-riscv-cpu) | Verilog-2001 | Single-cycle `RV32I` core with `LB`/`LBU`/`LH`/`LHU`/`SB`/`SH` byte-enabled DMEM, zero Verilator warnings, and 4 Icarus testbenches |
+| [py-nand-cpu](https://github.com/tinkerverse-dev/py-nand-cpu) | Python 3.11 | From primitive NAND gates to an 8-bit microcoded CPU, EEPROM control ROM, and assembler |
+| [cpp-chip8](https://github.com/tinkerverse-dev/cpp-chip8) | C++20 | 35-opcode CHIP-8 virtual machine with VIP/SCHIP quirks, disassembler, and binary state snapshots |
+| [c-memory-allocator](https://github.com/tinkerverse-dev/c-memory-allocator) | C11 | `mmap()`-backed heap allocator with splitting, coalescing, canary guards, and ASan/UBSan verification |
 
-### C++20 Graphics, Emulation & Game (6 Repositories)
-- [cpp-ray-tracer](https://github.com/tinkerverse-dev/cpp-ray-tracer): Multi-threaded Monte Carlo path tracer with BVH and dielectrics
-- [cpp-voxel-engine](https://github.com/tinkerverse-dev/cpp-voxel-engine): Greedy meshing voxel world with vertex AO, 3D DDA, and Z-buffer rasterizer
-- [cpp-physics-2d](https://github.com/tinkerverse-dev/cpp-physics-2d): Rigid-body 2D physics with rotated OBB SAT and Coulomb friction
-- [cpp-chip8](https://github.com/tinkerverse-dev/cpp-chip8): 35-opcode CHIP-8 VM with quirks, disassembler, and binary snapshots
-- [cpp-raycaster](https://github.com/tinkerverse-dev/cpp-raycaster): Clean-room 2D DDA raycaster with sprites, sliding doors, and PPM/BMP export
-- [cpp-roguelike-game](https://github.com/tinkerverse-dev/cpp-roguelike-game): Turn-based roguelike with BSP dungeons, shadowcasting FOV, A* AI, and ANSI UI
+### 2. Distributed Systems, Storage & Databases (7)
 
-### Assembly, Freestanding C, Verilog HDL & Java 21 (4 Repositories)
-- [x86-os-kernel](https://github.com/tinkerverse-dev/x86-os-kernel): 32-bit x86 MBR bootloader and C11 kernel with IDT, PIC, PIT, and COM1 serial
-- [arm-baremetal-os](https://github.com/tinkerverse-dev/arm-baremetal-os): ARMv7 bare-metal kernel with PL011 UART, PL190 VIC, SP804 timer, and shell
-- [verilog-riscv-cpu](https://github.com/tinkerverse-dev/verilog-riscv-cpu): RV32I RISC-V processor core in Verilog verified via Verilator and Icarus
-- [java-kafka-broker](https://github.com/tinkerverse-dev/java-kafka-broker): Segmented CRC32 commit log and non-blocking NIO TCP broker in Java 21 LTS
+| Repository | Language | Summary |
+| --- | --- | --- |
+| [java-kafka-broker](https://github.com/tinkerverse-dev/java-kafka-broker) | Java 21 LTS | CRC32 segmented `.log`/`.index` storage, consumer-group rebalancing and lag tracking, and non-blocking `Selector` TCP broker |
+| [go-raft](https://github.com/tinkerverse-dev/go-raft) | Go 1.24 | Raft consensus state machine with leader election, fast conflict backtracking, log compaction, and snapshotting |
+| [go-btree-db](https://github.com/tinkerverse-dev/go-btree-db) | Go 1.24 | 4 KiB paged B+Tree storage engine with CRC32 write-ahead log crash recovery |
+| [go-redis](https://github.com/tinkerverse-dev/go-redis) | Go 1.24 | Concurrent RESP v2 key-value server with AOF persistence, TTL expiry, and `MULTI`/`EXEC` transactions |
+| [go-blockchain](https://github.com/tinkerverse-dev/go-blockchain) | Go 1.24 | Proof-of-work blockchain with ECDSA P-256 transaction signing, Merkle proofs, and difficulty retargeting |
+| [py-git](https://github.com/tinkerverse-dev/py-git) | Python 3.11 | Content-addressable Git object store, index, commits, tree traversal, and pack/protocol utilities |
+| [py-search-engine](https://github.com/tinkerverse-dev/py-search-engine) | Python 3.11 | Positional inverted index with BM25 ranking, boolean queries, phrase search, and fuzzy matching |
+
+### 3. Systems Tools, Containers & Networking (7)
+
+| Repository | Language | Summary |
+| --- | --- | --- |
+| [go-docker](https://github.com/tinkerverse-dev/go-docker) | Go 1.24 | Linux container isolation runtime using namespaces, cgroups v2 limits, and layered rootfs |
+| [c-tcp-ip-stack](https://github.com/tinkerverse-dev/c-tcp-ip-stack) | C11 | Userspace Ethernet II, ARP, IPv4, ICMP, UDP, DNS, and 11-state TCP FSM over Linux TUN/TAP |
+| [rs-web-server](https://github.com/tinkerverse-dev/rs-web-server) | Rust | Multi-threaded HTTP/1.1 server with `Range 206` partial content, chunked transfer encoding, and routing |
+| [go-bittorrent](https://github.com/tinkerverse-dev/go-bittorrent) | Go 1.24 | Bencode decoder, tracker client, peer wire protocol, and concurrent piece downloader |
+| [c-shell](https://github.com/tinkerverse-dev/c-shell) | C11 | POSIX-style interactive shell supporting pipelines, I/O redirections, conditionals, and builtins |
+| [c-kilo-editor](https://github.com/tinkerverse-dev/c-kilo-editor) | C11 | Raw-mode `termios` terminal text editor with incremental search, syntax highlighting, and atomic save |
+| [rs-cli-search](https://github.com/tinkerverse-dev/rs-cli-search) | Rust | Recursive file search CLI powered by a Thompson NFA regex engine with `--json` output |
+
+### 4. Compilers, Languages & Web Internals (9)
+
+| Repository | Language | Summary |
+| --- | --- | --- |
+| [rs-browser-engine](https://github.com/tinkerverse-dev/rs-browser-engine) | Rust | HTML/CSS parser, style cascade, box-model layout engine, and software bitmap rasterizer |
+| [rs-regex-engine](https://github.com/tinkerverse-dev/rs-regex-engine) | Rust | Thompson NFA with subset-construction DFA matching to avoid catastrophic backtracking |
+| [rs-lisp](https://github.com/tinkerverse-dev/rs-lisp) | Rust | Lexical-scope Lisp interpreter with closures, tail-call optimization, macros, and mutable atoms |
+| [rs-tiny-compiler](https://github.com/tinkerverse-dev/rs-tiny-compiler) | Rust | Four-stage Lisp-to-C compiler with tokenizer, AST transformer, code generator, and line/column diagnostics |
+| [py-template-engine](https://github.com/tinkerverse-dev/py-template-engine) | Python 3.11 | AST-compiled HTML template engine with inheritance, filters, loops, and auto-escaping |
+| [js-didact](https://github.com/tinkerverse-dev/js-didact) | JavaScript ESM | Fiber-based UI reconciler with hooks and incremental DOM updates |
+| [js-redux](https://github.com/tinkerverse-dev/js-redux) | JavaScript ESM | Predictable state store with middleware chaining, `combineReducers`, and selector helpers |
+| [js-promises](https://github.com/tinkerverse-dev/js-promises) | JavaScript ESM | Spec-compliant Promises/A+ asynchronous state machine with recursive thenable unwrapping |
+| [js-minipack](https://github.com/tinkerverse-dev/js-minipack) | JavaScript ESM | Dependency-graph JavaScript module bundler emitting a self-contained CommonJS runtime |
+
+### 5. Graphics, Physics, Games & Bots (6)
+
+| Repository | Language | Summary |
+| --- | --- | --- |
+| [cpp-ray-tracer](https://github.com/tinkerverse-dev/cpp-ray-tracer) | C++20 | Multi-threaded Monte Carlo path tracer with BVH acceleration, Lambertian/metal/dielectric materials, and PPM output |
+| [cpp-voxel-engine](https://github.com/tinkerverse-dev/cpp-voxel-engine) | C++20 | Chunked voxel world with greedy meshing, 4-level vertex ambient occlusion, 3D DDA raycasting, and Z-buffer rasterizer |
+| [cpp-physics-2d](https://github.com/tinkerverse-dev/cpp-physics-2d) | C++20 | 2D rigid-body physics engine with rotated OBB SAT collision detection, impulse resolution, and Coulomb friction |
+| [cpp-raycaster](https://github.com/tinkerverse-dev/cpp-raycaster) | C++20 | Clean-room 2D DDA raycaster with Z-buffered sprites, textured walls, sliding doors, and PPM/BMP export |
+| [cpp-roguelike-game](https://github.com/tinkerverse-dev/cpp-roguelike-game) | C++20 | Turn-based dungeon crawler with BSP room generation, shadowcasting FOV, A* pathfinding, and ANSI terminal UI |
+| [js-bot-framework](https://github.com/tinkerverse-dev/js-bot-framework) | JavaScript ESM | HMAC-verified webhook router, command parser, and token-bucket rate limiter on `node:http` |
+
+### 6. Machine Learning, Vision & Spatial Computing (5)
+
+| Repository | Language | Summary |
+| --- | --- | --- |
+| [py-autograd](https://github.com/tinkerverse-dev/py-autograd) | Python 3.11 | Scalar reverse-mode automatic differentiation graph with MLP training and topological backprop |
+| [py-mini-llm](https://github.com/tinkerverse-dev/py-mini-llm) | Python 3.11 | Decoder-only Transformer language model with manual NumPy backpropagation, sampling, and checkpoints |
+| [py-visual-recognition](https://github.com/tinkerverse-dev/py-visual-recognition) | Python 3.11 | Histogram of Oriented Gradients (HOG) descriptor extraction with PCA and linear SVM classification |
+| [py-ar-engine](https://github.com/tinkerverse-dev/py-ar-engine) | Python 3.11 | Planar fiducial marker detection, homography estimation, and 6-DOF 3D wireframe/mesh projection |
+| [py-vr-simulator](https://github.com/tinkerverse-dev/py-vr-simulator) | Python 3.11 | 6-DOF IMU Madgwick orientation filter, SLERP asynchronous timewarp, and Brown-Conrady barrel distortion |
+
+---
+
+## Engineering Conventions
+
+- **Zero unvetted dependencies**: Projects use language standard libraries or official toolchains (`OpenJDK 21`, `Go`, `Rust`, `Clang`/`LLD`, `NASM`, `Verilator`, `Icarus Verilog`, `QEMU`, `Node.js`, `Python`).
+- **Automated verification**: Every repository ships with reproducible build targets, unit/integration tests, and `.github/workflows/ci.yml`.
+- **Clean-room attribution**: All codebases are implemented independently with explicit `LICENSE` files and `NOTICE` attributions where reference specs or tutorials apply.
