@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-profile:
+    name: Verify Organization Profile Markdown
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check profile README exists and is non-empty
+        run: test -s profile/README.md && grep -q "TinkerVerse" profile/README.md
