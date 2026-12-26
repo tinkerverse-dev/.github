@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
@@ -9,18 +10,25 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify-profile:
     name: Verify Organization Profile Markdown
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check profile README and community health files
         run: |
           test -s profile/README.md
           test -s SECURITY.md
           test -s CODE_OF_CONDUCT.md
           test -s CONTRIBUTING.md
+          test -s SUPPORT.md
+          test -s CODEOWNERS
           test -s PULL_REQUEST_TEMPLATE.md
           grep -q "TinkerVerse" profile/README.md
           python3 - <<'PY'
@@ -28,7 +36,7 @@ jobs:
           txt = pathlib.Path("profile/README.md").read_text(encoding="utf-8")
           badges = re.findall(r"actions/workflows/ci\.yml/badge\.svg", txt)
           assert len(badges) == 40, f"Expected 40 CI badges, found {len(badges)}"
-          for p in [pathlib.Path("profile/README.md"), pathlib.Path("SECURITY.md"), pathlib.Path("CODE_OF_CONDUCT.md"), pathlib.Path("CONTRIBUTING.md"), pathlib.Path("PULL_REQUEST_TEMPLATE.md")]:
+          for p in [pathlib.Path("profile/README.md"), pathlib.Path("SECURITY.md"), pathlib.Path("CODE_OF_CONDUCT.md"), pathlib.Path("CONTRIBUTING.md"), pathlib.Path("SUPPORT.md"), pathlib.Path("PULL_REQUEST_TEMPLATE.md")]:
               c = p.read_text(encoding="utf-8")
               assert "\u2014" not in c and "\u2013" not in c, f"Em/en dash found in {p}"
           print("Community profile verification passed.")
