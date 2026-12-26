@@ -1,0 +1,27 @@
+name: Feature Request
+description: Propose a focused enhancement aligned with the repository scope.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What gap or limitation does this proposal address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Outline the minimal design, API, or test plan.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Alignment Checks
+      options:
+        - label: Compatible with standard library / official toolchain policy (no unvetted dependencies).
+          required: true
+        - label: Includes a reproducible test strategy.
+          required: true

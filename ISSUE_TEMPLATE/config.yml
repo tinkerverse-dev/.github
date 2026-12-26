@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Architecture Questions & General Discussion
+    url: https://github.com/tinkerverse-dev/.github/discussions
+    about: Ask questions, share experiments, or discuss cross-repository architecture.
+  - name: Interactive Repository Catalog
+    url: https://tinkerverse-dev.github.io
+    about: Browse and filter all 40 repositories by language and domain.

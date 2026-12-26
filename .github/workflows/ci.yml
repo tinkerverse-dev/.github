@@ -6,11 +6,30 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   verify-profile:
     name: Verify Organization Profile Markdown
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check profile README exists and is non-empty
-        run: test -s profile/README.md && grep -q "TinkerVerse" profile/README.md
+      - uses: actions/checkout@v7
+      - name: Check profile README and community health files
+        run: |
+          test -s profile/README.md
+          test -s SECURITY.md
+          test -s CODE_OF_CONDUCT.md
+          test -s CONTRIBUTING.md
+          test -s PULL_REQUEST_TEMPLATE.md
+          grep -q "TinkerVerse" profile/README.md
+          python3 - <<'PY'
+          import pathlib, re
+          txt = pathlib.Path("profile/README.md").read_text(encoding="utf-8")
+          badges = re.findall(r"actions/workflows/ci\.yml/badge\.svg", txt)
+          assert len(badges) == 40, f"Expected 40 CI badges, found {len(badges)}"
+          for p in [pathlib.Path("profile/README.md"), pathlib.Path("SECURITY.md"), pathlib.Path("CODE_OF_CONDUCT.md"), pathlib.Path("CONTRIBUTING.md"), pathlib.Path("PULL_REQUEST_TEMPLATE.md")]:
+              c = p.read_text(encoding="utf-8")
+              assert "\u2014" not in c and "\u2013" not in c, f"Em/en dash found in {p}"
+          print("Community profile verification passed.")
+          PY
